@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>GlowSure Orders</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background: linear-gradient(to right, #fff5f7, #fdf2f8);
+}
+
+.navbar{
+    background:#131921;
+    color:white;
+    padding:15px 30px;
+}
+
+.navbar h2{
+    margin:0;
+    font-size:28px;
+}
+
+.orders-container{
+    width:80%;
+    margin:30px auto;
+}
+
+.title{
+    text-align:center;
+    font-size:32px;
+    color:#d63384;
+    margin-bottom:30px;
+}
+
+.order{
+    background:white;
+    padding:20px;
+    margin-bottom:20px;
+    border-radius:15px;
+    box-shadow:0 6px 15px rgba(0,0,0,0.1);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    transition:0.3s;
+}
+
+.order:hover{
+    transform:translateY(-5px);
+}
+
+.product{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.product img{
+    width:100px;
+    height:100px;
+    object-fit:contain;
+    border-radius:10px;
+}
+
+.details h3{
+    margin:0;
+    color:#333;
+}
+
+.details p{
+    margin:6px 0;
+}
+
+.price{
+    color:#28a745;
+    font-weight:bold;
+}
+
+.status{
+    text-align:right;
+}
+
+.status p{
+    margin:6px 0;
+}
+
+.delivery{
+    color:#007bff;
+    font-weight:bold;
+}
+
+.cod{
+    color:#ff9900;
+    font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<div class="navbar">
+    <h2>GlowSure Orders 📦</h2>
+</div>
+
+<div class="orders-container">
+    <h2 class="title">My Orders</h2>
+    <div id="orders"></div>
+</div>
+
+<script>
+let orders = JSON.parse(localStorage.getItem("orders")) || [];
+
+let output = "";
+
+orders.forEach(p=>{
+
+    let today = new Date();
+    today.setDate(today.getDate()+5);
+
+    let deliveryDate = today.toDateString();
+
+    output += `
+    <div class="order">
+        <div class="product">
+            <img src="${p.image}">
+            <div class="details">
+                <h3>${p.name}</h3>
+                <p class="price">₹${p.price}</p>
+                <p>Order ID: GS${Math.floor(Math.random()*100000)}</p>
+            </div>
+        </div>
+
+        <div class="status">
+            <p>Status: Order Placed ✅</p>
+            <p class="cod">Payment: Cash on Delivery 💵</p>
+            <p class="delivery">Delivery: ${deliveryDate}</p>
+        </div>
+    </div>`;
+});
+
+document.getElementById("orders").innerHTML = output;
+</script>
+
+</body>
+</html>

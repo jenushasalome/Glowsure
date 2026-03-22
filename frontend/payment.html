@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Payment</title>
+<style>
+body{
+font-family:Arial;
+text-align:center;
+padding:50px;
+background:#f5f5f5;
+}
+.card{
+background:white;
+padding:30px;
+width:350px;
+margin:auto;
+border-radius:10px;
+}
+button{
+background:green;
+color:white;
+padding:10px 20px;
+border:none;
+border-radius:5px;
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+<h2>Payment Method</h2>
+<p>Cash on Delivery</p>
+<button onclick="placeOrder()">Place Order</button>
+</div>
+
+<script>
+function placeOrder(){
+    let product = JSON.parse(localStorage.getItem("orderProduct"));
+
+    let orders = JSON.parse(localStorage.getItem("orders")) || [];
+    orders.push(product);
+
+    localStorage.setItem("orders", JSON.stringify(orders));
+
+    alert("Order placed successfully ✅");
+    window.location = "orders.html";
+}
+</script>
+
+</body>
+</html>
